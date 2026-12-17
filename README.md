@@ -19,3 +19,9 @@ the independent package; this candidate does not change or install it.
 In the quality build environment, run `make quality` and `make platform-verify`.
 The ABI smoke loads the staged package library, uses numeric addresses,
 and injects one SRV answer at the system query boundary without DNS I/O.
+
+A version tag on a verified merged revision uses the shared native release
+workflow. It builds the same source archive and split Debian artifacts as the
+platform check without re-running the full test suite. Independent signed
+archive intake and any controller migration are separate changes; this
+workflow requests neither archive refresh nor image build.

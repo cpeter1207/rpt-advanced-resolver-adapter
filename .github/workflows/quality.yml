@@ -11,8 +11,7 @@ permissions:
 
 jobs:
   quality:
-    uses: cpeter1207/rptadv-shared-library-workflows/.github/workflows/quality.yml@main
+    uses: cpeter1207/rptadv-shared-library-workflows/.github/workflows/quality.yml@eeabab3d51727eb12c5b70e80d660c3421763776
     with:
       code_ref: ${{ github.sha }}
       full: ${{ github.event_name != 'push' }}
-      quality_image: ghcr.io/cpeter1207/rpt-advanced-quality-debian13:latest

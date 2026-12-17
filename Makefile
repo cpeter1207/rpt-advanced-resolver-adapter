@@ -1,12 +1,15 @@
 .DEFAULT_GOAL := all
 ARCH := $(shell dpkg --print-architecture)
+PACKAGE := $(shell dpkg-parsechangelog -S Source)
+PACKAGE_VERSION ?= $(shell dpkg-parsechangelog -S Version)
+SOURCE := $(PACKAGE)-$(PACKAGE_VERSION)
 TARGET ?= target
 COVERAGE_TOOLCHAIN ?= nightly-2025-06-24
 export COVERAGE_TOOLCHAIN
 export RUSTFLAGS ?= -Dwarnings
 export RUSTDOCFLAGS ?= -Dwarnings
 
-.PHONY: deps all quality lint static-analysis docs test platform-verify coverage
+.PHONY: dist debian-package-check deps all quality lint static-analysis docs test platform-verify coverage
 all: deps
 	cargo build --locked --offline
 
@@ -39,7 +42,16 @@ ifeq ($(ARCH),amd64)
 else
 	$(MAKE) test
 endif
-	sh scripts/package-check.sh
+	$(MAKE) debian-package-check
 
 coverage:
 	sh scripts/coverage.sh --verify
+
+dist:
+	mkdir -p build
+	tar --transform 's,^,$(SOURCE)/,' -czf build/$(SOURCE).tar.gz \
+	    COPYING Cargo.lock Cargo.toml Doxyfile Makefile README.md RELEASE-SOURCE.* \
+	    $(wildcard rust-toolchain.toml) .github containers debian rust scripts tests
+
+debian-package-check: deps dist
+	sh scripts/package-check.sh "build/$(SOURCE).tar.gz"
