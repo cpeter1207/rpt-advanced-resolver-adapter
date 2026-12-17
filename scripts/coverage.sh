@@ -13,7 +13,7 @@ if [ "${1:-}" = --run ]; then
     work=$(mktemp -d "$report/work.XXXXXXXX")
     trap 'rm -rf -- "$work"' EXIT
     tools="$(rustc "+$toolchain" --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin"
-    export CARGO_TARGET_DIR="$report/target" LLVM_PROFILE_FILE="$work/%m-%p.profraw"
+    export CARGO_TARGET_DIR="$root/target/coverage" LLVM_PROFILE_FILE="$work/%m-%p.profraw"
     export RUSTFLAGS="${RUSTFLAGS:-} -Cinstrument-coverage -Zcoverage-options=branch"
     cargo "+$toolchain" test --locked --offline --all-targets
     cargo "+$toolchain" build --locked --offline
