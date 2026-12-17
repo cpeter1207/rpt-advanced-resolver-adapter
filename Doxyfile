@@ -1,0 +1,8 @@
+PROJECT_NAME = RPT Advanced system resolver
+OUTPUT_DIRECTORY = build/docs
+INPUT                  = rust/resolver-adapter/include
+EXTRACT_ALL = YES
+QUIET = YES
+WARN_IF_UNDOCUMENTED = NO
+WARN_AS_ERROR = YES
+GENERATE_LATEX = NO

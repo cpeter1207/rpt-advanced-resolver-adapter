@@ -1,0 +1,23 @@
+Source: rpt-advanced-resolver-adapter
+Section: hamradio
+Priority: optional
+Maintainer: RPT Advanced Maintainers <cpeter1207@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), cargo, rustc (>= 1.88), libclang-dev, libc6-dev
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: librptadv-system-resolver1
+Architecture: amd64 arm64
+Multi-Arch: same
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: system DNS resolver adapter for RPT Advanced
+ Versioned C ABI for system address and SRV resolution on
+ controller control threads.
+
+Package: librptadv-system-resolver-dev
+Architecture: amd64 arm64
+Multi-Arch: same
+Section: libdevel
+Depends: librptadv-system-resolver1 (= ${binary:Version}), ${misc:Depends}
+Description: Development files for the RPT Advanced resolver adapter
+ Header and linker symlink for the versioned resolver library.
