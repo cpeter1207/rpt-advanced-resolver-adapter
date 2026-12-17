@@ -1,0 +1,6 @@
+100644 blob 9fe56c00441b624a262765c2a382b9acddfe579c	rust/resolver-adapter/Cargo.toml
+100644 blob a6cedf9c7623ae733f1586c795a1055507c5f683	rust/resolver-adapter/build.rs
+100644 blob 4555035bfc8c4cd68585fecf46f18964783fb1a0	rust/resolver-adapter/include/rptadv_resolver_adapter.h
+100644 blob 3c8d62f15f2ca16cf5dabd068f48ee378437e424	rust/resolver-adapter/src/lib.rs
+100644 blob 88aeba31ae39f4c8382b03ba5e4eced28dde8c6e	rust/resolver-adapter/src/tests.rs
+100644 blob 217c69ae500e10012601beb962314cd967710059	rust/resolver-adapter/wrapper.h

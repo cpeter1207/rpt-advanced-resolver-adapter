@@ -1,0 +1,20 @@
+#!/usr/bin/make -f
+include /usr/share/dpkg/architecture.mk
+export CARGO_TARGET_DIR = $(CURDIR)/target
+export RUSTFLAGS = -Dwarnings
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	cargo build --release --locked --offline
+
+override_dh_auto_test:
+	cargo test --locked --offline
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c11 -Wall -Wextra -Werror -Irust/resolver-adapter/include tests/abi_smoke.c tests/dns_fixture.c $(LDFLAGS) -Wl,--export-dynamic-symbol=res_query -ldl -o target/abi_smoke
+	target/abi_smoke "$(CARGO_TARGET_DIR)/release/librptadv_resolver_adapter.so"
+
+override_dh_auto_install:
+	install -Dm755 target/release/librptadv_resolver_adapter.so debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/librptadv_resolver_adapter.so.1
+	ln -s librptadv_resolver_adapter.so.1 debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/librptadv_resolver_adapter.so
+	install -Dm644 rust/resolver-adapter/include/rptadv_resolver_adapter.h debian/tmp/usr/include/rptadv-system-resolver/rptadv_resolver_adapter.h
